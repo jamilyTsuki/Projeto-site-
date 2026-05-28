@@ -1,0 +1,39 @@
+1.R: Sim. O objetivo do sistema esta claro para os usuarios finais, pois ele foi desenvolvido para organizar e facilitar o gerenciamento academico. A secretaria pode utilizar o sistema para cadastrar, consultar e controlar alunos, professores, disciplinas e matriculas. Os professores conseguem acompanhar suas disciplinas e os alunos matriculados. Ja os alunos se beneficiam porque suas informacoes academicas ficam registradas de forma organizada e acessivel.
+
+2.R: As funcionalidades obrigatorias para considerar o sistema pronto sao cadastro de alunos, cadastro de professores, cadastro de disciplinas, cadastro de matriculas, o sistema realiza validações para impedir envio de formulários vazios ou incompletos antes da gravação no banco de dados.
+
+3.R: Sim. Os campos obrigatorios dos formularios sao validados antes de salvar, com bloqueio de envio quando algum campo estiver vazio e mensagens de aviso ao usuario. Tambem existem validacoes numericas para campos como carga horaria e identificadores de matricula.
+
+4.R: Sim. O sistema impede duplicados de CPF, matricula de aluno, registro de professor e codigo de disciplina por meio de restricoes de unicidade no banco e tratamento de excecoes no fluxo de cadastro.
+
+5.R: Sim. A pesquisa de alunos por nome funciona com nomes completos, partes do nome e sem diferenca entre maiusculas e minusculas, usando busca parcial case-insensitive.
+
+6.R: Sim. O fluxo de matricula verifica se o aluno ja esta matriculado na disciplina e impede duplicacoes ativas, exibindo aviso ao usuario. O banco tambem protege esse relacionamento com unicidade.
+
+7.R: Sim. A remocao de matriculas e tratada como exclusao logica, com marcacao de inativo e data de remocao, mantendo o historico no banco e exibindo mensagem de que o registro continua registrado.
+
+8.R: Sim. O metodo remover_dados em Aluno.py remove o aluno das disciplinas associadas, limpa seus atributos e esvazia a lista interna, preservando a consistencia das relacoes.
+
+9.R: Sim. As telas exibem mensagens flash de sucesso, aviso e erro por meio do template base, com feedback claro para operacoes e validacoes.
+
+10.R: Sim. A interface possui viewport responsivo e regras de media query no CSS, ajustando o layout para telas menores como notebooks, tablets e celulares.
+
+11.R: Sim. Os relatorios geram dados de alunos, professores, disciplinas e matriculas, cobrindo os principais elementos de conferencia academica em JSON e em texto estruturado para PDF.
+
+12.R: Sim. O arquivo schema.sql define as tabelas e relacoes principais, permitindo a criacao do banco em ambiente novo, embora a execucao dependa da configuracao do ambiente e do banco alvo.
+
+13.R: Sim. O sistema utiliza fallback para SQLite quando o MySQL nao esta disponivel, com schema local e dados iniciais carregados automaticamente.
+
+14.R: Sim. O README e a documentacao descrevem a estrutura, as dependencias e a execucao do projeto, permitindo que outra pessoa instale e rode o sistema sem suporte direto do professor.
+
+15.R: Sim. O projeto possui documentacao de testes manuais cobrindo cadastro, edicao, pesquisa, matricula, remocao e relatorios, como evidenciado na documentacao apresentada.
+
+16.R: Sim. O sistema foi exercitado com cenarios validos, incompletos, duplicados e dados incorretos, com mensagens de aviso e bloqueios para entradas invalidas.
+
+17.R: Sim. Os textos, nomes de campos e mensagens estao em portugues e padronizados, com nomenclatura consistente nas telas e avisos.
+
+18.R: Sim. O projeto protege operacoes basicas contra entradas vazias e valores invalidos por meio de validacao de formularios e checagem de identificadores.
+
+19.R: Sim. O sistema usa chave secreta padrao e executa com fallback local, embora a configuracao de ambiente de producao ainda precise ser ajustada para desativar modos de desenvolvimento.
+
+20.R: Sim. A homologacao final e um criterio de aprovacao definido pelo projeto, com base no atendimento das funcionalidades, testes e criterios de uso estabelecidos.

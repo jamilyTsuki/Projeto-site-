@@ -1,0 +1,39 @@
+﻿1.R: Uma classe e um modelo ou blueprint que define atributos e comportamentos compartilhados por objetos. No projeto foram criadas as classes Pessoa, Aluno, Professor, Disciplina e SistemaAcademico.
+
+2.R: Um objeto e uma instancia concreta de uma classe, criada a partir do modelo definido. Na funcao main de Sistema_academico.py, os objetos instanciados sao sistema = SistemaAcademico(), professor = Professor(...), aluno_1 = Aluno(...), aluno_2 = Aluno(...), e disciplina = Disciplina(...).
+
+3.R: A classe Pessoa representa a base comum para pessoas do sistema, armazenando dados pessoais como nome e cpf e oferecendo uma representacao padrao.
+
+4.R: Aluno e Professor herdam de Pessoa porque compartilham atributos e comportamentos comuns de pessoas, como nome e cpf, o que evita duplicacao de codigo.
+
+5.R: A classe Aluno recebe diretamente de Pessoa os atributos nome e cpf.
+
+6.R: Os atributos especificos da classe Aluno sao matricula, curso e disciplinas.
+
+7.R: Os atributos especificos da classe Professor sao registro, area e disciplinas.
+
+8.R: A classe Disciplina representa uma disciplina academica, armazenando nome, codigo, carga horaria, professor associado e alunos matriculados, e gerencia relacoes entre professor e alunos.
+
+9.R: O metodo super() e usado nos construtores de Aluno e Professor para chamar o construtor da classe base Pessoa, garantindo que nome e cpf sejam inicializados corretamente antes de adicionar os atributos especificos de cada classe.
+
+10.R: O metodo __init__ inicializa os atributos de cada objeto no momento da instanciacao, definindo estado inicial em Pessoa, Aluno, Professor, Disciplina e SistemaAcademico.
+
+11.R: O metodo __str__ define a representacao textual dos objetos, permitindo imprimir Aluno, Professor e Disciplina de forma legivel e informativa com nome, dados e relacoes principais.
+
+12.R: A associacao entre aluno e disciplina acontece por meio da lista de disciplinas dentro da classe Aluno e da lista de alunos dentro da classe Disciplina. Quando um aluno e matriculado em uma disciplina, ambos os lados passam a registrar essa relacao.
+
+13.R: A associacao entre professor e disciplina acontece porque a classe Disciplina guarda o professor associado em um atributo e, em paralelo, a classe Professor pode manter a lista de disciplinas que leciona. Assim, a disciplina aponta para seu professor e o professor conhece as disciplinas sob sua responsabilidade.
+
+14.R: A classe Disciplina possui uma lista de alunos porque ela precisa acompanhar quem esta matriculado em suas aulas, permitindo calcular a turma, listar estudantes e verificar a relacao entre a materia e os alunos vinculados a ela.
+
+15.R: A classe Aluno possui uma lista de disciplinas porque um aluno pode cursar varias materias ao mesmo tempo. Essa lista permite armazenar e consultar todas as disciplinas em que ele esta matriculado.
+
+16.R: O metodo matricular_aluno ajuda a manter a relacao entre aluno e disciplina porque ele registra o aluno na disciplina e, normalmente, registra a disciplina no aluno, garantindo que ambos os objetos fiquem sincronizados e representem a mesma matricula.
+
+17.R: O metodo definir_professor ajuda a manter a relacao entre professor e disciplina porque ele define o professor da disciplina e, ao mesmo tempo, atualiza a lista de disciplinas do professor. Se a disciplina ja tinha um professor diferente, ele remove a disciplina daquele professor anterior antes de associar o novo professor, mantendo os dois lados da relacao sincronizados.
+
+18.R: O metodo remover_dados da classe Aluno remove o aluno de todas as disciplinas em que ele esta matriculado e, em seguida, zera os seus dados pessoais e academicos. Ele modifica `nome`, `cpf`, `matricula`, `curso` e limpa a lista `disciplinas`.
+
+19.R: A responsabilidade da classe SistemaAcademico e gerenciar as colecoes de alunos, professores e disciplinas, oferecendo operacoes de cadastro, busca, edicao, listagem e matricula. Ela centraliza a logica do sistema para manter as relacoes entre as outras classes, garantir integridade de dados e gerar relatorios.
+
+20.R: No projeto, classe aparece como as definicoes de `Pessoa`, `Aluno`, `Professor`, `Disciplina` e `SistemaAcademico`; objeto e cada instancia criada dessas classes, como um aluno ou disciplina especificos; heranca aparece em `Aluno` e `Professor` que estendem `Pessoa`; encapsulamento aparece com metodos que controlam sofrm de acessar e alterar relacoes internas (por exemplo `matricular_aluno`, `definir_professor`, `remover_dados`); e associacao aparece nas relacoes entre Aluno e Disciplina, e entre Professor e Disciplina, onde os objetos mantem referencias entre si para representar matriculas e atribuicoes de docentes.
